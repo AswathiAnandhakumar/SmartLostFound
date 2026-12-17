@@ -1,0 +1,38 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Java / Spring Boot
+**/target/
+**/.mvn/wrapper/maven-wrapper.jar
+**/application-local.properties
+
+# Node.js / React Native
+**/node_modules/
+**/dist/
+**/build/
+
+# Python
+**/__pycache__/
+**/*.py[cod]
+**/.venv/
+**/venv/
+
+# Android generated files
+**/.gradle/
+**/local.properties
+
+# iOS generated files
+**/Pods/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -4,15 +4,21 @@ import {Text} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 
-import LoginScreen from '../screens/LoginScreen';
-import RegisterScreen from '../screens/RegisterScreen';
+// Authentication
+import LoginScreen from '../auth/LoginScreen';
+import RegisterScreen from '../auth/RegisterScreen';
 
-import HomeScreen from '../screens/HomeScreen';
-import SearchScreen from '../screens/SearchScreen';
-import ReportLostScreen from '../screens/ReportLostScreen';
-import MyReportsScreen from '../screens/MyReportsScreen';
-import NotificationsScreen from '../screens/NotificationsScreen';
-import ProfileScreen from '../screens/ProfileScreen';
+// Student Screens
+import HomeScreen from '../student/screens/HomeScreen';
+import SearchScreen from '../student/screens/SearchScreen';
+import ReportLostScreen from '../student/screens/ReportLostScreen';
+import MyReportsScreen from '../student/screens/MyReportsScreen';
+import NotificationsScreen from '../student/screens/NotificationsScreen';
+import ProfileScreen from '../student/screens/ProfileScreen';
+
+// Admin Screens
+import AdminDashboardScreen from '../admin/screens/AdminDashboardScreen';
+import ManageStudentsScreen from '../admin/screens/ManageStudentsScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -21,7 +27,7 @@ function TextIcon({icon}: {icon: string}) {
   return <Text style={{fontSize: 22, color: '#FFFFFF'}}>{icon}</Text>;
 }
 
-// Main application tabs
+// Student Navigation
 function MainTabs({route}: any) {
   const user = route.params?.user;
 
@@ -38,10 +44,10 @@ function MainTabs({route}: any) {
         tabBarActiveTintColor: '#FFFFFF',
         tabBarInactiveTintColor: '#AAAAAA',
       }}>
-<Tab.Screen
-  name="Home"
-  component={HomeScreen}
-  initialParams={{user}}
+      <Tab.Screen
+        name="Home"
+        component={HomeScreen}
+        initialParams={{user}}
         options={{
           tabBarLabel: 'Home',
           tabBarIcon: () => <TextIcon icon="⌂" />,
@@ -85,21 +91,61 @@ function MainTabs({route}: any) {
   );
 }
 
-// Application navigation
+// Admin Navigation
+function AdminTabs({route}: any) {
+  const user = route.params?.user;
+  const token = route.params?.token;
+
+  return (
+    <Tab.Navigator
+      screenOptions={{
+        headerShown: false,
+        tabBarStyle: {
+          backgroundColor: '#102442',
+          height: 65,
+          paddingBottom: 8,
+          paddingTop: 5,
+        },
+        tabBarActiveTintColor: '#FFFFFF',
+        tabBarInactiveTintColor: '#AAB8CC',
+      }}>
+      <Tab.Screen
+        name="AdminDashboard"
+        component={AdminDashboardScreen}
+        initialParams={{user, token}}
+        options={{
+          tabBarLabel: 'Dashboard',
+          tabBarIcon: () => <TextIcon icon="⌂" />,
+        }}
+      />
+
+      <Tab.Screen
+        name="ManageStudents"
+        component={ManageStudentsScreen}
+        initialParams={{token}}
+        options={{
+          tabBarButton: () => null,
+        }}
+      />
+    </Tab.Navigator>
+  );
+}
+
+// Main Application Navigation
 export default function AppNavigator() {
   return (
     <Stack.Navigator
       initialRouteName="Login"
       screenOptions={{headerShown: false}}>
-
       <Stack.Screen name="Login" component={LoginScreen} />
 
       <Stack.Screen name="Register" component={RegisterScreen} />
 
       <Stack.Screen name="MainTabs" component={MainTabs} />
 
-      <Stack.Screen name="Notifications" component={NotificationsScreen} />
+      <Stack.Screen name="AdminTabs" component={AdminTabs} />
 
+      <Stack.Screen name="Notifications" component={NotificationsScreen} />
     </Stack.Navigator>
   );
 }

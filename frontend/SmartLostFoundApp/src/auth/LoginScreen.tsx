@@ -1,6 +1,3 @@
-
-
-
 import React, {useState} from 'react';
 
 import {
@@ -49,13 +46,17 @@ const LoginScreen = () => {
 
       Alert.alert('Login Successful', result.message);
 
+const dashboardRoute =
+  result.user.role === 'ADMIN' ? 'AdminTabs' : 'MainTabs';
+
 navigation.reset({
   index: 0,
   routes: [
     {
-      name: 'MainTabs',
+      name: dashboardRoute,
       params: {
         user: result.user,
+	token: result.token,
       },
     },
   ],

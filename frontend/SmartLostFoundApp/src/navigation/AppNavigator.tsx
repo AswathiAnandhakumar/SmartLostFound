@@ -30,6 +30,7 @@ function TextIcon({icon}: {icon: string}) {
 // Student Navigation
 function MainTabs({route}: any) {
   const user = route.params?.user;
+  const token = route.params?.token;
 
   return (
     <Tab.Navigator
@@ -65,6 +66,7 @@ function MainTabs({route}: any) {
       <Tab.Screen
         name="ReportLost"
         component={ReportLostScreen}
+        initialParams={{user, token}}
         options={{
           tabBarLabel: 'Report',
           tabBarIcon: () => <TextIcon icon="+" />,

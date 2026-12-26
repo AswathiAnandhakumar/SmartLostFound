@@ -19,6 +19,10 @@ export interface AuthUser {
   id: string;
   name: string;
   email: string;
+  phone: string;
+  college: string;
+  department: string;
+  semester: string;
   role: string;
 }
 
@@ -71,4 +75,31 @@ export const registerUser = async (
   }
 
   return result;
+};
+// Update Student Profile API
+export const updateStudentProfile = async (
+  data: Omit<AuthUser, 'id' | 'role'>,
+  token: string,
+): Promise<AuthResponse> => {
+
+  const response = await fetch(`${BASE_URL}/profile`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+
+  const text = await response.text();
+
+  const result = text ? JSON.parse(text) : {};
+
+  if (!response.ok) {
+    throw new Error(
+      result.detail || result.message || 'Profile update failed',
+    );
+  }
+
+  return result as AuthResponse;
 };

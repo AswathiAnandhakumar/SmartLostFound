@@ -8,7 +8,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-
+import org.springframework.http.HttpMethod;
 @Configuration
 public class SecurityConfig {
 
@@ -36,14 +36,32 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
-                .requestMatchers("/api/health", "/api/auth/**").permitAll()
+    // Public APIs
+    .requestMatchers("/api/health").permitAll()
 
-                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+    .requestMatchers(
+        HttpMethod.POST,
+        "/api/auth/register",
+        "/api/auth/login"
+    ).permitAll()
 
-                .requestMatchers("/api/student/**").hasRole("STUDENT")
+    // Student profile update
+    .requestMatchers(
+        HttpMethod.PUT,
+        "/api/auth/profile"
+    ).hasRole("STUDENT")
 
-                .anyRequest().authenticated()
-            )
+    // Admin APIs
+    .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
+    // Student APIs
+    .requestMatchers("/api/student/**").hasRole("STUDENT")
+
+    // Other authentication APIs require login
+    .requestMatchers("/api/auth/**").authenticated()
+
+    .anyRequest().authenticated()
+)
 
             .httpBasic(basic -> basic.disable())
 

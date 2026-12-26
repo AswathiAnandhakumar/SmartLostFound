@@ -6,7 +6,13 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.example.backend.model.LostItem;
 import com.example.backend.repository.LostItemRepository;
@@ -80,6 +86,23 @@ public class LostItemController {
                         studentEmail);
 
         return ResponseEntity.ok(reports);
+    }
+        @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteMyReport(
+            @PathVariable String id,
+            Authentication authentication) {
+
+        LostItem item = lostItemRepository.findById(id).orElse(null);
+
+        // Students can remove only their own reports
+        if (item == null ||
+                !authentication.getName().equals(item.getStudentEmail())) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("Report not found.");
+        }
+
+        lostItemRepository.delete(item);
+        return ResponseEntity.noContent().build();
     }
 }
 

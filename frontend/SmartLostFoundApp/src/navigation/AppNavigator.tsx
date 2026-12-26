@@ -20,6 +20,7 @@ import ProfileScreen from '../student/screens/ProfileScreen';
 import AdminDashboardScreen from '../admin/screens/AdminDashboardScreen';
 import ManageStudentsScreen from '../admin/screens/ManageStudentsScreen';
 import EditProfileScreen from '../student/screens/EditProfileScreen';
+import ReportDetailsScreen from '../student/screens/ReportDetailsScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -77,6 +78,7 @@ function MainTabs({route}: any) {
       <Tab.Screen
         name="MyReports"
         component={MyReportsScreen}
+        initialParams={{token}}
         options={{
           tabBarLabel: 'Reports',
           tabBarIcon: () => <TextIcon icon="▤" />,
@@ -151,6 +153,7 @@ export default function AppNavigator() {
   component={EditProfileScreen}
 />
       <Stack.Screen name="AdminTabs" component={AdminTabs} />
+      <Stack.Screen name="ReportDetails" component={ReportDetailsScreen} options={{ headerShown: false }} />
 
       <Stack.Screen name="Notifications" component={NotificationsScreen} />
     </Stack.Navigator>
